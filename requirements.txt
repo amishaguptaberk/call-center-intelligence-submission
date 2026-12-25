@@ -4,6 +4,7 @@ python-dotenv==1.2.3
 mutagen==1.48.1
 SQLAlchemy==2.0.54
 faster-whisper==1.2.1
+av==18.1.1
 langchain-core==1.6.4
 langchain-openai==1.6.5
 langchain-google-genai==4.4.0

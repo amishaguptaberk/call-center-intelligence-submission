@@ -14,6 +14,9 @@ pinned: false
 A Gradio application for post-call review: local transcription, speaker labels,
 structured summaries, evidence-based QA, compliance findings, and PDF/JSON exports.
 
+**Live demo:** [huggingface.co/spaces/amishacodes/call-center-intelligence](https://huggingface.co/spaces/amishacodes/call-center-intelligence)
+(pick a sample call and select **Analyze Call**).
+
 ## Extended Personal Version
 
 [Echo, the extended personal version](https://github.com/amishaguptaberk/call-center-intelligence)
@@ -73,6 +76,11 @@ provider key as a Space secret. It never uploads .env, databases, or local repor
 The Space needs no Hugging Face token at runtime with heuristic diarization.
 The free CPU deployment's SQLite data is ephemeral across rebuilds/restarts;
 Compose's local named volume is separate from hosted storage.
+
+The live demo runs as a Gradio-SDK Space on ZeroGPU hardware, because free
+cpu-basic Gradio and Docker Spaces now require a paid plan. Inference still runs
+on CPU (faster-whisper int8); that Space uses Python 3.12 and `pydantic==2.12.5`,
+which the Gradio extras installed by Spaces require.
 
 ## Reviewer Walkthrough
 

@@ -155,12 +155,19 @@ def build_app() -> gr.Blocks:
                         gr.Markdown("Supported: WAV, MP3, FLAC, M4A · Up to 50 MB / 60 minutes")
                     with gr.Column(scale=2):
                         gr.HTML(
-                            '<aside class="review-guide"><h3>Your call review includes</h3><dl>'
-                            "<dt>Conversation summary</dt><dd>Understand the reason for the call, its outcome, and next steps.</dd>"
-                            "<dt>Quality assessment</dt><dd>Review the QA scorecard and any compliance findings.</dd>"
-                            "<dt>Speaker-labeled transcript</dt><dd>Read the conversation with timestamps and confidence indicators.</dd>"
-                            "<dt>Downloadable reports</dt><dd>Take the review into your workflow with PDF and JSON exports.</dd>"
-                            "</dl><p>Analysis may take several minutes, depending on recording length. You can listen to a sample before starting.</p></aside>"
+                            '<aside class="review-guide"><h3>Every review includes</h3><dl>'
+                            "<dt>Grounded call summary</dt><dd>Purpose, resolution, action items, "
+                            "and sentiment arc, drawn only from the redacted transcript.</dd>"
+                            "<dt>Evidence-backed QA scorecard</dt><dd>Five weighted dimensions, each "
+                            "score tied to timestamped evidence; compliance risks flagged for "
+                            "supervisor review.</dd>"
+                            "<dt>Speaker-attributed transcript</dt><dd>Agent and customer turns with "
+                            "timestamps and per-segment confidence, so weak audio is never "
+                            "hidden.</dd>"
+                            "<dt>Audit-ready exports</dt><dd>PDF and structured JSON reports that drop "
+                            "straight into your QA workflow.</dd>"
+                            "</dl><p>PII is redacted before any LLM sees the call. Analysis takes a few "
+                            "minutes, depending on call length; preview a sample first.</p></aside>"
                         )
 
                 processing = gr.Markdown(visible=False, elem_classes=["panel", "processing"])
